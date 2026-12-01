@@ -7,7 +7,7 @@ function T(s){s=s.replaceAll("$","");const o=[];let a=0;while(a<s.length){R.last
 const Q={"=":1,"<":1,">":1,"&":2,"+":3,"-":3,"*":4,"/":4,"^":5};
 function P(s){const t=T(s);let i=0;const o=v=>t[i]&&t[i][0]==4&&t[i][1]==v;
 const Y=s=>[s.charCodeAt(0)-64,+s.slice(1)];
-const A=()=>{const q=t[i++];if(!q)Th();if(q[0]<2)return[0,q[1]];if(q[0]==2){const p=q[1].split(":");const a=Y(p[0]),b=Y(p[1]||p[0]);return p.length<2?[1,a[0],a[1]]:[2,Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])]}if(q[0]==3){if(o("(")){i++;const z=[];while(1){if(o(")"))break;if(z.length)i++;z.push(E())}i++;return[4,q[1],z]}if(q[1]=="TRUE"||q[1]=="FALSE")return[0,q[1]=="TRUE"];return[3,q[1]]}if(q[1]=="("){const z=E();if(!o(")"))Th();i++;return z}Th()};
+const A=()=>{const q=t[i++];if(!q)Th();if(q[0]<2)return[0,q[1]];if(q[0]==2){const p=q[1].split(":");const a=Y(p[0]),b=Y(p[1]||p[0]);return p.length<2?[1,a[0],a[1]]:[2,a[0],a[1],b[0],b[1]]}if(q[0]==3){if(o("(")){i++;const z=[];while(1){if(o(")"))break;if(z.length)i++;z.push(E())}i++;return[4,q[1],z]}if(q[1]=="TRUE"||q[1]=="FALSE")return[0,q[1]=="TRUE"];return[3,q[1]]}if(q[1]=="("){const z=E();if(!o(")"))Th();i++;return z}Th()};
 const U=()=>{if(o("-")||o("+")){const q=t[i++][1];return[6,q,U()]}let a=A();while(o("%")){i++;a=[7,0,a]}return a};
 const E=(p=0)=>{let a=U();while(t[i]&&t[i][0]==4&&((Q[t[i][1][0]]??-1)>=p)){const q=t[i++][1];a=[5,q,a,E(Q[q[0]]+1)]}return a};
 const y=E();if(t[i])Th();return y}
